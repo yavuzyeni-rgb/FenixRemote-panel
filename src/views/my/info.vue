@@ -12,18 +12,18 @@
           <el-button type="danger" @click="showChangePwd">{{ T('ChangePassword') }}</el-button>
         </el-form-item>
         <el-form-item label="OIDC">
-          <el-table :data="oidcData" border fit>
-            <el-table-column :label="T('IdP')" prop="op" align="center"></el-table-column>
-            <el-table-column :label="T('Status')" prop="status" align="center">
+          <el-table :data="oidcData" fit>
+            <el-table-column :label="T('IdP')" prop="op" min-width="120"></el-table-column>
+            <el-table-column :label="T('Status')" prop="status" min-width="120">
               <template #default="{ row }">
                 <el-tag v-if="row.status === 1" type="success">{{ T('HasBind') }}</el-tag>
                 <el-tag v-else type="danger">{{ T('NoBind') }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column :label="T('Actions')" align="center" width="200">
+            <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="196">
               <template #default="{ row }">
-                <el-button v-if="row.status === 1" type="danger" size="small" @click="toUnBind(row)">{{ T('UnBind') }}</el-button>
-                <el-button v-else type="success" size="small" @click="toBind(row)">{{ T('ToBind') }}</el-button>
+                <el-button link size="small" v-if="row.status === 1" type="danger" @click="toUnBind(row)">{{ T('UnBind') }}</el-button>
+                <el-button link size="small" v-else @click="toBind(row)">{{ T('ToBind') }}</el-button>
               </template>
             </el-table-column>
           </el-table>

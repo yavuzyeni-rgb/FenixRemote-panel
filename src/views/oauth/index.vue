@@ -3,25 +3,25 @@
     <el-card class="list-query" shadow="hover">
       <el-form inline label-width="80px">
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
+          <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
-        <el-table-column prop="op" :label="T('IdP')" align="center"/>
-        <el-table-column prop="oauth_type" :label="T('Type')" align="center"/>
-        <el-table-column prop="auto_register" :label="T('AutoRegister')" align="center"/>
-        <el-table-column prop="pkce_enable" :label="T('PkceEnable')" align="center"/>
-        <el-table-column prop="pkce_method" :label="T('PkceMethod')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center"/>
-        <el-table-column :label="T('Actions')" align="center">
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column prop="id" label="ID" width="70"/>
+        <el-table-column prop="op" :label="T('IdP')" min-width="120"/>
+        <el-table-column prop="oauth_type" :label="T('Type')" min-width="120"/>
+        <el-table-column prop="auto_register" :label="T('AutoRegister')" min-width="120"/>
+        <el-table-column prop="pkce_enable" :label="T('PkceEnable')" min-width="120"/>
+        <el-table-column prop="pkce_method" :label="T('PkceMethod')" min-width="120"/>
+        <el-table-column prop="created_at" :label="T('CreatedAt')" min-width="160"/>
+        <el-table-column prop="updated_at" :label="T('UpdatedAt')" min-width="160"/>
+        <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="196">
           <template #default="{row}">
-            <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+            <el-button link size="small" @click="toEdit(row)">{{ T('Edit') }}</el-button>
+            <el-button link size="small" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -37,7 +37,7 @@
     </el-card>
     <el-dialog v-model="formVisible" :title="!formData.id?T('Create') :T('Update')" width="800">
       <el-form class="dialog-form" ref="form" :model="formData" :rules="rules" label-width="120px">
-        <el-form-item label="Type" prop="oauth_type">
+        <el-form-item label="Tür" prop="oauth_type">
           <el-radio-group v-model="formData.oauth_type" :disabled="!!formData.id">
             <el-radio v-for="item in types" :key="item.value" :value="item.value" style="display: block">
               {{ item.label }}
@@ -80,7 +80,7 @@
 
         <el-form-item v-if="formData.pkce_enable" label="PkceMethod" prop="pkce_method">
           <el-select v-model="formData.pkce_method" placeholder="Select PKCE Method">
-            <el-option label="S256 (Recommended)" value="S256"></el-option>
+            <el-option label="S256 (önerilir)" value="S256"></el-option>
             <el-option label="Plain" value="plain"></el-option>
           </el-select>
         </el-form-item>
@@ -101,6 +101,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/oauth'
   import { ElMessage, ElMessageBox } from 'element-plus'

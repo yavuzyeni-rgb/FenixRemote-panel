@@ -13,34 +13,34 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
           <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
-        <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" label="id" align="center" width="100"/>
-        <el-table-column :label="T('Owner')" align="center">
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="50"/>
+        <el-table-column prop="id" label="ID" width="100"/>
+        <el-table-column :label="T('Owner')" min-width="120">
           <template #default="{row}">
             <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
           </template>
         </el-table-column>
-        <el-table-column :label="T('Token')" align="center">
+        <el-table-column :label="T('Token')" min-width="120">
           <template #default="{row}">
             <span> {{ maskToken(row.token) }} </span>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="T('ExpireTime')" prop="expired_at" align="center">
+        <el-table-column prop="created_at" :label="T('CreatedAt')" min-width="160"/>
+        <el-table-column :label="T('ExpireTime')" prop="expired_at" min-width="160">
           <template #default="{row}">
             <el-tag :type="expired(row)?'info':'success'">{{ row.expired_at ? new Date(row.expired_at * 1000).toLocaleString() : '-' }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="T('Actions')" align="center" width="400">
+        <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="110">
           <template #default="{row}">
-            <el-button type="danger" @click="del(row)">{{ T('Logout') }}</el-button>
+            <el-button link size="small" type="danger" @click="del(row)">{{ T('Logout') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -58,6 +58,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { loadAllUsers } from '@/global'
   import { useRepositories } from '@/views/user/token.js'

@@ -8,12 +8,12 @@
     <el-form :disabled="!canSend">
       <el-form-item>
         <el-table :data="form.list" size="small">
-          <el-table-column prop="0" label="IP"></el-table-column>
-          <el-table-column prop="1" label="TIME"></el-table-column>
-          <el-table-column prop="2" label="TOTAL"></el-table-column>
-          <el-table-column prop="3" label="HIGHEST"></el-table-column>
-          <el-table-column prop="4" label="AVG"></el-table-column>
-          <el-table-column prop="5" label="SPEED"></el-table-column>
+          <el-table-column prop="0" label="IP" min-width="120"></el-table-column>
+          <el-table-column prop="1" label="Zaman" min-width="120"></el-table-column>
+          <el-table-column prop="2" label="Toplam" min-width="120"></el-table-column>
+          <el-table-column prop="3" label="En yüksek" min-width="120"></el-table-column>
+          <el-table-column prop="4" label="Ortalama" min-width="120"></el-table-column>
+          <el-table-column prop="5" label="Hız" min-width="120"></el-table-column>
         </el-table>
       </el-form-item>
       <el-form-item>

@@ -9,22 +9,22 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
+          <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
-        <el-table-column prop="collection_id" :label="T('AddressBook')" align="center" width="150">
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column prop="id" label="ID" width="70"/>
+        <el-table-column prop="collection_id" :label="T('AddressBook')" width="150">
           <template #default="{row}">
             <span v-if="row.collection_id === 0">{{ T('MyAddressBook') }}</span>
             <span v-else>{{ collectionListRes.list.find(c => c.id === row.collection_id)?.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="name" :label="T('Name')" align="center"/>
-        <el-table-column prop="color" :label="T('Color')" align="center">
+        <el-table-column prop="name" :label="T('Name')" min-width="120"/>
+        <el-table-column prop="color" :label="T('Color')" min-width="120">
           <template #default="{row}">
             <div class="colors">
               <div style="background-color: var(--tag-bg-color)" class="colorbox">
@@ -34,12 +34,12 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center"/>
-        <el-table-column :label="T('Actions')" align="center">
+        <el-table-column prop="created_at" :label="T('CreatedAt')" min-width="160"/>
+        <el-table-column prop="updated_at" :label="T('UpdatedAt')" min-width="160"/>
+        <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="196">
           <template #default="{row}">
-            <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+            <el-button link size="small" @click="toEdit(row)">{{ T('Edit') }}</el-button>
+            <el-button link size="small" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -83,6 +83,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { onMounted, watch, onActivated } from 'vue'
   import { useRepositories } from '@/views/tag'
   import { T } from '@/utils/i18n'

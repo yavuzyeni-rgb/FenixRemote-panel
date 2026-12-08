@@ -3,28 +3,28 @@
     <el-card class="list-query" shadow="hover">
       <el-form inline label-width="80px">
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
+          <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="rule" :label="T('Rule')" align="center">
+      <el-table :data="listRes.list" v-loading="listRes.loading">
+        <el-table-column prop="rule" :label="T('Rule')" min-width="120">
           <template #default="{row}">
             <div>
               {{ rules.find(r => r.value === row.rule)?.label }}
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="type" :label="T('Type')" align="center">
+        <el-table-column prop="type" :label="T('Type')" min-width="120">
           <template #default="{row}">
             <div>
               {{ types.find(t => t.value === row.type)?.label }}
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="to_id" :label="T('ShareTo')" align="center">
+        <el-table-column prop="to_id" :label="T('ShareTo')" min-width="120">
           <template #default="{row}">
             <div v-if="row.type===TYPE_U">
               {{ users.find(u => u.id === row.to_id)?.username }}
@@ -34,12 +34,12 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <!--        <el-table-column prop="updated_at" label="更新时间" align="center"/>-->
-        <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="300" fixed="right">
+        <el-table-column prop="created_at" :label="T('CreatedAt')" min-width="160"/>
+        <!--        <el-table-column prop="updated_at" label="Güncellenme" min-width="160"/>-->
+        <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="196">
           <template #default="{row}">
-            <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+            <el-button link size="small" @click="toEdit(row)">{{ T('Edit') }}</el-button>
+            <el-button link size="small" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -105,6 +105,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
 
   import { T } from '@/utils/i18n'
   import { useRepositories } from '@/views/address_book/rule'

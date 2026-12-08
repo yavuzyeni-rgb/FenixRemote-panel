@@ -6,7 +6,7 @@
         <el-option v-for="c in collectionListRes.list" :key="c.id" :label="c.name" :value="c.id"></el-option>
       </el-select>
       <div class="aside-tags">
-        <div class="top" style="width: 100%">标签</div>
+        <div class="top" style="width: 100%">Etiketler</div>
         <div v-for="t in tagListRes.list"
              :key="t.id" class="tag"
              :class="{checked: checkedTags.includes(t.name)}"
@@ -38,40 +38,40 @@
             <el-input v-model="listQuery.hostname" clearable></el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-            <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+            <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
+            <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
           </el-form-item>
         </el-form>
       </el-card>
       <el-card class="list-body" shadow="hover">
         <!--      <el-tag type="danger" style="margin-bottom: 10px">不建议在此操作地址簿，可能会造成数据不同步</el-tag>-->
-        <el-table :data="listRes.list" v-loading="listRes.loading" border>
-          <el-table-column prop="id" label="ID" align="center" width="200">
+        <el-table :data="listRes.list" v-loading="listRes.loading">
+          <el-table-column prop="id" label="ID" width="200">
             <template #default="{row}">
               <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
             </template>
           </el-table-column>
-          <el-table-column prop="collection_id" :label="T('Name')" align="center" width="150">
+          <el-table-column prop="collection_id" :label="T('Name')" width="150">
             <template #default="{row}">
               <span v-if="row.collection_id === 0">{{ T('MyAddressBook') }}</span>
               <span v-else>{{ collectionListRes.list.find(c => c.id === row.collection_id)?.name }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="username" :label="T('Username')" align="center" width="150"/>
-          <el-table-column prop="hostname" :label="T('Hostname')" align="center" width="150"/>
-          <el-table-column prop="platform" :label="T('Platform')" align="center" width="120"/>
-          <el-table-column prop="tags" :label="T('Tags')" align="center"/>
-          <!--        <el-table-column prop="created_at" label="创建时间" align="center"/>-->
-          <!--        <el-table-column prop="updated_at" label="更新时间" align="center"/>-->
-          <el-table-column prop="alias" :label="T('Alias')" align="center" width="150"/>
-          <el-table-column prop="hash" :label="T('Hash')" align="center" width="150" show-overflow-tooltip/>
-          <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="600" fixed="right">
+          <el-table-column prop="username" :label="T('Username')" width="150"/>
+          <el-table-column prop="hostname" :label="T('Hostname')" width="150"/>
+          <el-table-column prop="platform" :label="T('Platform')" width="120"/>
+          <el-table-column prop="tags" :label="T('Tags')" min-width="120"/>
+          <!--        <el-table-column prop="created_at" label="Oluşturulma" min-width="160"/>-->
+          <!--        <el-table-column prop="updated_at" label="Güncellenme" min-width="160"/>-->
+          <el-table-column prop="alias" :label="T('Alias')" width="150"/>
+          <el-table-column prop="hash" :label="T('Hash')" width="150" show-overflow-tooltip/>
+          <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="420">
             <template #default="{row}">
-              <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
-              <el-button v-if="appStore.setting.appConfig.web_client" type="success" @click="toWebClientLink(row)">Web istemci</el-button>
-              <el-button v-if="appStore.setting.appConfig.web_client" type="primary" @click="toShowShare(row)">{{ T('ShareByWebClient') }}</el-button>
-              <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
-              <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+              <el-button link size="small" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
+              <el-button link size="small" v-if="appStore.setting.appConfig.web_client" @click="toWebClientLink(row)">Web istemci</el-button>
+              <el-button link size="small" v-if="appStore.setting.appConfig.web_client" type="primary" @click="toShowShare(row)">{{ T('ShareByWebClient') }}</el-button>
+              <el-button link size="small" @click="toEdit(row)">{{ T('Edit') }}</el-button>
+              <el-button link size="small" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -132,19 +132,19 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="强制中继" prop="forceAlwaysRelay" required>
+        <!-- <el-form-item label="Relay zorunlu" prop="forceAlwaysRelay" required>
                  <el-switch v-model="formData.forceAlwaysRelay"></el-switch>
                </el-form-item>
-          <el-form-item label="在线" prop="online">
+          <el-form-item label="Çevrimiçi" prop="online">
                  <el-switch v-model="formData.online"></el-switch>
                </el-form-item>
-               <el-form-item label="rdp端口" prop="rdpPort">
+               <el-form-item label="RDP portu" prop="rdpPort">
                  <el-input v-model="formData.rdpPort"></el-input>
                </el-form-item>
-               <el-form-item label="rdp用户名" prop="rdpUsername">
+               <el-form-item label="RDP kullanıcı adı" prop="rdpUsername">
                  <el-input v-model="formData.rdpUsername"></el-input>
                </el-form-item>
-               <el-form-item label="同一服务器" prop="sameServer">
+               <el-form-item label="Aynı sunucu" prop="sameServer">
                  <el-switch v-model="formData.sameServer"></el-switch>
                </el-form-item>-->
 
@@ -165,6 +165,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { onActivated, onMounted, reactive, ref, watch } from 'vue'
   import { list as fetchTagList } from '@/api/tag'
   import { useRepositories } from '@/views/address_book'

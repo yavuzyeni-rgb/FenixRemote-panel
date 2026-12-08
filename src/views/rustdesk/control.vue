@@ -33,20 +33,20 @@
         <el-card class="list-query" shadow="hover">
           <el-form inline label-width="80px">
             <el-form-item>
-              <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-              <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+              <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
+              <el-button type="primary" @click="toAdd">{{ T('Add') }}</el-button>
               <el-button type="success" :disabled="!canSendIdServerCmd" @click="showCmd({cmd:'',option:'',target:ID_TARGET})">{{ T('Send') }} To Id</el-button>
               <el-button type="success" :disabled="!canSendRelayServerCmd" @click="showCmd({cmd:'',option:'',target:RELAY_TARGET})">{{ T('Send') }} To Relay</el-button>
             </el-form-item>
           </el-form>
         </el-card>
         <el-card class="list-body" shadow="hover">
-          <el-table :data="listRes.list" v-loading="listRes.loading" border>
-            <el-table-column prop="cmd" label="cmd" align="center"></el-table-column>
-            <el-table-column prop="alias" label="alias" align="center"></el-table-column>
-            <el-table-column prop="option" label="option" align="center"></el-table-column>
-            <el-table-column prop="explain" label="explain" align="center"></el-table-column>
-            <el-table-column label="actions" align="center">
+          <el-table :data="listRes.list" v-loading="listRes.loading">
+            <el-table-column prop="cmd" label="Komut" min-width="120"></el-table-column>
+            <el-table-column prop="alias" label="Kısa ad" min-width="120"></el-table-column>
+            <el-table-column prop="option" label="Seçenek" min-width="120"></el-table-column>
+            <el-table-column prop="explain" label="Açıklama" min-width="120"></el-table-column>
+            <el-table-column label="İşlemler" min-width="120">
               <template #default="{row}">
                 <el-button type="success" :disabled="!canSendCmd(row.target)" @click="showCmd(row)">{{ T('Send') }}</el-button>
                 <el-button v-if="row.id" type="primary" @click="toUpdate(row)">{{ T('Edit') }}</el-button>
@@ -57,22 +57,22 @@
 
           <el-dialog v-model="formVisible">
             <el-form label-width="150">
-              <el-form-item label="cmd">
+              <el-form-item label="Komut">
                 <el-input v-model="formData.cmd"></el-input>
               </el-form-item>
-              <el-form-item label="alias">
+              <el-form-item label="Kısa ad">
                 <el-input v-model="formData.alias"></el-input>
               </el-form-item>
-              <el-form-item label="option">
+              <el-form-item label="Seçenek">
                 <el-input v-model="formData.option"></el-input>
               </el-form-item>
-              <el-form-item label="target">
+              <el-form-item label="Hedef">
                 <el-radio-group v-model="formData.target">
                   <el-radio label="id_server" value="21115"></el-radio>
                   <el-radio label="relay_server" value="21117"></el-radio>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item label="explain">
+              <el-form-item label="Açıklama">
                 <el-input v-model="formData.explain"></el-input>
               </el-form-item>
               <el-form-item>
@@ -84,16 +84,16 @@
 
           <el-dialog :title="T('SendCmd')" v-model="showCmdForm">
             <el-form label-width="150" :disabled="!canSendCmd(customCmd.target)">
-              <el-form-item label="cmd">
+              <el-form-item label="Komut">
                 <el-input v-model="customCmd.cmd"></el-input>
               </el-form-item>
-              <el-form-item label="option">
+              <el-form-item label="Seçenek">
                 <el-input v-model="customCmd.option"></el-input>
                 <el-text v-if="customCmd.example.trim()" style="margin-top: 5px">Example:
                   <el-text type="primary">{{ customCmd.example }}</el-text>
                 </el-text>
               </el-form-item>
-              <!--              <el-form-item label="target">
+              <!--              <el-form-item label="Hedef">
                               <el-radio-group v-model="customCmd.target">
                                 <el-radio label="id_server" value="21115"></el-radio>
                                 <el-radio label="relay_server" value="21117"></el-radio>
@@ -116,6 +116,7 @@
 
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { create, list, remove, sendCmd, update } from '@/api/rustdesk'
   import { onMounted, reactive, ref } from 'vue'
   import { T } from '@/utils/i18n'

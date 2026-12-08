@@ -24,7 +24,7 @@
     "One": "Şifremi unuttum"
   },
   "ResetPassword": {
-    "One": "Şifreyi sıfırla"
+    "One": "Şifre sıfırla"
   },
   "ChangePassword": {
     "One": "Şifre değiştir"
@@ -150,10 +150,10 @@
     "One": "Görünen ad"
   },
   "UserTags": {
-    "One": "Kullanıcı etiketleri"
+    "One": "Etiketler"
   },
   "UserAddressBook": {
-    "One": "Kullanıcı adres defteri"
+    "One": "Adres defteri"
   },
   "IsAdmin": {
     "One": "Yönetici"
@@ -523,5 +523,32 @@
   },
   "Web Client": {
     "One": "Web istemci"
+  },
+  "Email": {
+    "One": "E-posta"
+  },
+  "ID": {
+    "One": "ID"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "IdP": {
+    "One": "Kimlik sağlayıcı"
+  },
+  "Op": {
+    "One": "İşlem"
+  },
+  "PkceEnable": {
+    "One": "PKCE açık"
+  },
+  "PkceMethod": {
+    "One": "PKCE yöntemi"
+  },
+  "Size": {
+    "One": "Boyut"
+  },
+  "Token": {
+    "One": "Token"
   }
 }

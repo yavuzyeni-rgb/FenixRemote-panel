@@ -213,3 +213,30 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+/* ---------- Liste sayfaları (FenixLog tablo düzeni) ---------- */
+.list-query.el-card, .list-body.el-card { margin: 0 0 12px; }
+.list-query .el-card__body { padding-bottom: 6px; }
+.list-page.el-card {
+  background: transparent;
+  border: none;
+  .el-card__body { padding: 0; }
+  .el-pagination { margin-top: 0; justify-content: flex-end; }
+}
+.el-table {
+  .el-table__inner-wrapper::before { background: var(--fx-border); }
+  td.el-table__cell { border-bottom-color: var(--fx-border); }
+  .el-table__header th.el-table__cell { background: var(--fx-panel); border-bottom: 1px solid var(--fx-border); }
+  .el-table-fixed-column--right { background: var(--fx-panel); }
+  tr:hover > td.el-table-fixed-column--right { background: var(--fx-row-hover); }
+}
+.table-actions .cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  .el-button { margin: 0 !important; height: auto; padding: 2px 0; }
+  .el-button.is-link:not(.el-button--danger):not(.el-button--primary) { color: var(--fx-text); }
+  .el-button.is-link:hover { color: var(--fx-accent); }
+  .el-button--danger.is-link:hover { color: var(--fx-bad); text-decoration: underline; }
+}
+.el-table .el-tag { --el-tag-bg-color: var(--fx-row-hover); --el-tag-border-color: var(--fx-border); --el-tag-text-color: var(--fx-text); }

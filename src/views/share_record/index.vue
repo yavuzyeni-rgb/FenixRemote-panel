@@ -13,30 +13,30 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button @click="handlerQuery" :icon="Search">{{ T('Filter') }}</el-button>
           <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
-      <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
-        <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" label="ID" align="center" width="100"/>
-        <el-table-column :label="T('User')" align="center" width="120">
+      <el-table :data="listRes.list" v-loading="listRes.loading" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="50"/>
+        <el-table-column prop="id" label="ID" width="100"/>
+        <el-table-column :label="T('User')" width="120">
           <template #default="{row}">
             <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
           </template>
         </el-table-column>
-        <el-table-column prop="peer_id" :label="T('Peer')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="`${T('ExpireTime')} (${T('Second')})`" prop="expire" align="center">
+        <el-table-column prop="peer_id" :label="T('Peer')" min-width="120"/>
+        <el-table-column prop="created_at" :label="T('CreatedAt')" min-width="160"/>
+        <el-table-column :label="`${T('ExpireTime')} (${T('Second')})`" prop="expire" min-width="120">
           <template #default="{row}">
             <el-tag :type="expired(row)?'info':'success'">{{ row.expire ? row.expire : T('Forever') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="T('Actions')" align="center" width="400">
+        <el-table-column :label="T('Actions')" class-name="table-actions" fixed="right" min-width="110">
           <template #default="{row}">
-            <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
+            <el-button link size="small" type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+  import { Search } from '@element-plus/icons'
   import { onActivated, onMounted, ref, watch, reactive } from 'vue'
   import { loadAllUsers } from '@/global'
   import { T } from '@/utils/i18n'
