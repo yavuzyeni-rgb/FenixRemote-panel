@@ -1,0 +1,211 @@
+// FenixRemote paneli: FenixLog tasarım dili (~/FenixLog/web/src/styles.css) Element Plus'a uygulanır.
+// Tek kaynak: aşağıdaki token'lar. Bileşenlerde ham renk kullanmayın, var(--fx-*) kullanın.
+
+@use "sass:color";
+
+$fx-red: #780004;       // marka kırmızısı (açık tema)
+$fx-red-dark: #a30a10;  // koyu tema vurgu
+
+@mixin el-primary($c, $base) {
+  --el-color-primary: #{$c};
+  --el-color-primary-light-3: #{color.mix($base, $c, 30%)};
+  --el-color-primary-light-5: #{color.mix($base, $c, 50%)};
+  --el-color-primary-light-7: #{color.mix($base, $c, 70%)};
+  --el-color-primary-light-8: #{color.mix($base, $c, 80%)};
+  --el-color-primary-light-9: #{color.mix($base, $c, 90%)};
+  --el-color-primary-dark-2: #{color.mix(#000, $c, 20%)};
+}
+
+:root {
+  --fx-bg: #f2f4f7;
+  --fx-panel: #ffffff;
+  --fx-text: #18202d;
+  --fx-muted: #5d6879;
+  --fx-border: #e2e6ed;
+  --fx-accent: #{$fx-red};
+  --fx-accent-text: #ffffff;
+  --fx-brand: #{$fx-red};
+  --fx-ok: #15803d;
+  --fx-warn: #b45309;
+  --fx-bad: #b91c1c;
+  --fx-row-hover: #f1f3f6;
+  --fx-code-bg: #f1f3f6;
+  --fx-radius: 6px;
+  --fx-radius-lg: 10px;
+  --fx-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fx-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fx-ease: 160ms ease;
+
+  @include el-primary($fx-red, #ffffff);
+  --el-color-success: var(--fx-ok);
+  --el-color-warning: var(--fx-warn);
+  --el-color-danger: var(--fx-bad);
+  --el-color-error: var(--fx-bad);
+  --el-bg-color: var(--fx-panel);
+  --el-bg-color-page: var(--fx-bg);
+  --el-bg-color-overlay: var(--fx-panel);
+  --el-fill-color-blank: var(--fx-panel);
+  --el-fill-color-light: var(--fx-row-hover);
+  --el-fill-color-lighter: var(--fx-row-hover);
+  --el-text-color-primary: var(--fx-text);
+  --el-text-color-regular: var(--fx-text);
+  --el-text-color-secondary: var(--fx-muted);
+  --el-border-color: var(--fx-border);
+  --el-border-color-light: var(--fx-border);
+  --el-border-color-lighter: var(--fx-border);
+  --el-border-radius-base: var(--fx-radius);
+  --el-border-radius-small: 4px;
+  --el-font-family: var(--fx-font);
+  --el-font-size-base: 14px;
+  --el-menu-item-height: 38px;
+  --el-menu-sub-item-height: 36px;
+  --tag-bg-color: var(--fx-row-hover);
+  --primaryColor: var(--fx-accent);
+  color-scheme: light;
+}
+
+html.dark {
+  --fx-bg: #0f1318;
+  --fx-panel: #171c23;
+  --fx-text: #e6e9ee;
+  --fx-muted: #9aa4b2;
+  --fx-border: #2a313b;
+  --fx-accent: #{$fx-red-dark};
+  --fx-brand: #{$fx-red-dark};
+  --fx-ok: #4ade80;
+  --fx-warn: #fbbf24;
+  --fx-bad: #f87171;
+  --fx-row-hover: #1e242d;
+  --fx-code-bg: #10151b;
+
+  @include el-primary($fx-red-dark, #171c23);
+  --el-bg-color: var(--fx-panel);
+  --el-bg-color-page: var(--fx-bg);
+  --el-bg-color-overlay: var(--fx-panel);
+  --el-fill-color-blank: var(--fx-bg);
+  --el-text-color-primary: var(--fx-text);
+  --el-text-color-regular: var(--fx-text);
+  --el-border-color: var(--fx-border);
+  --tag-bg-color: var(--fx-row-hover);
+  --basicBlack: var(--fx-text);
+  color-scheme: dark;
+}
+
+/* ---------- Temel ---------- */
+html, body { background: var(--fx-bg); }
+body {
+  margin: 0;
+  color: var(--fx-text);
+  font: 14px/1.45 var(--fx-font);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: color-mix(in srgb, var(--fx-accent) 22%, transparent); }
+
+/* Marka yazısı: FenixLog ile aynı — "Fenix" metin rengi, "Remote" marka kırmızısı */
+.fx-wordmark {
+  font: 700 18px/1 var(--fx-font);
+  letter-spacing: 0.01em;
+  color: var(--fx-text);
+  white-space: nowrap;
+  span { color: var(--fx-brand); }
+}
+.fx-mark { width: 26px; height: 26px; color: var(--fx-brand); flex: none; }
+
+/* ---------- Kartlar, tablolar, formlar ---------- */
+.el-card {
+  --el-card-border-color: var(--fx-border);
+  --el-card-border-radius: 8px;
+  --el-card-padding: 16px;
+  background: var(--fx-panel);
+  box-shadow: none !important;
+}
+.el-table {
+  --el-table-border-color: var(--fx-border);
+  --el-table-header-bg-color: var(--fx-panel);
+  --el-table-header-text-color: var(--fx-muted);
+  --el-table-row-hover-bg-color: var(--fx-row-hover);
+  --el-table-bg-color: var(--fx-panel);
+  --el-table-tr-bg-color: var(--fx-panel);
+  --el-table-text-color: var(--fx-text);
+  font-size: 13.5px;
+  th.el-table__cell {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: none;
+  }
+  .el-table__cell { padding: 7px 0; }
+}
+.el-button {
+  --el-button-border-radius: var(--fx-radius);
+  font-weight: 500;
+  transition: background-color var(--fx-ease), border-color var(--fx-ease), color var(--fx-ease);
+}
+.el-button--primary {
+  --el-button-bg-color: var(--fx-accent);
+  --el-button-border-color: var(--fx-accent);
+  --el-button-text-color: var(--fx-accent-text);
+}
+/* FenixLog kuralı: dolu kırmızı sadece birincil işlem. Tehlikeli işlem = kırmızı yazı,
+   diğer renkli düğmeler (success/warning/info) nötr çerçeveli düğme. */
+.el-button--danger:not(.is-link):not(.is-text) {
+  --el-button-bg-color: var(--fx-panel);
+  --el-button-border-color: var(--fx-border);
+  --el-button-text-color: var(--fx-bad);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--fx-bad) 8%, var(--fx-panel));
+  --el-button-hover-border-color: var(--fx-bad);
+  --el-button-hover-text-color: var(--fx-bad);
+  --el-button-active-bg-color: color-mix(in srgb, var(--fx-bad) 14%, var(--fx-panel));
+  --el-button-active-border-color: var(--fx-bad);
+}
+.el-button--success:not(.is-link):not(.is-text),
+.el-button--warning:not(.is-link):not(.is-text),
+.el-button--info:not(.is-link):not(.is-text) {
+  --el-button-bg-color: var(--fx-panel);
+  --el-button-border-color: var(--fx-border);
+  --el-button-text-color: var(--fx-text);
+  --el-button-hover-bg-color: var(--fx-row-hover);
+  --el-button-hover-border-color: var(--fx-muted);
+  --el-button-hover-text-color: var(--fx-text);
+  --el-button-active-bg-color: var(--fx-row-hover);
+  --el-button-active-border-color: var(--fx-muted);
+}
+.el-button--primary.is-plain {
+  --el-button-bg-color: var(--fx-panel);
+  --el-button-text-color: var(--fx-accent);
+  --el-button-border-color: var(--fx-accent);
+  --el-button-hover-bg-color: var(--fx-accent);
+  --el-button-hover-text-color: var(--fx-accent-text);
+}
+/* Tablo içi link düğmeleri */
+.el-button.is-link { font-weight: 500; }
+.el-button--danger.is-link { --el-button-text-color: var(--fx-bad); }
+
+.el-input__wrapper, .el-select__wrapper, .el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--fx-border) inset;
+  background: var(--fx-bg);
+  transition: box-shadow var(--fx-ease);
+}
+.el-input__wrapper.is-focus, .el-select__wrapper.is-focused, .el-textarea__inner:focus {
+  box-shadow: 0 0 0 2px var(--fx-accent) inset;
+}
+:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 1px; }
+.el-form-item__label { color: var(--fx-muted); font-size: 13px; }
+.el-dialog {
+  --el-dialog-border-radius: var(--fx-radius-lg);
+  --el-dialog-bg-color: var(--fx-panel);
+  border: 1px solid var(--fx-border);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+.el-pagination { --el-pagination-button-bg-color: var(--fx-panel); margin-top: 12px; }
+.el-tag { --el-tag-border-radius: 9px; }
+.el-dropdown-menu__item:not(.is-disabled):hover { background: var(--fx-row-hover); color: var(--fx-text); }
+
+/* Liste sayfalarının sorgu çubuğu: FenixLog .toolbar gibi */
+.list-query {
+  .el-form-item { margin-bottom: 10px; margin-right: 12px; }
+}
+.list-body { margin: 12px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

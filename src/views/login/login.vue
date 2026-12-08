@@ -1,7 +1,10 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <img src="@/assets/logo.png" alt="logo" class="login-logo"/>
+      <div class="login-brand">
+        <fx-brand></fx-brand>
+        <p class="login-sub">{{ T('Login') }}</p>
+      </div>
 
       <el-form v-if="!disablePwd" label-position="top" class="login-form">
         <el-form-item :label="T('Username')">
@@ -43,6 +46,7 @@
 
 <script setup>
   import { reactive, onMounted, ref } from 'vue'
+  import FxBrand from '@/components/FxBrand.vue'
   import { useUserStore } from '@/store/user'
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
@@ -170,128 +174,75 @@
 
 <style scoped lang="scss">
 .login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #2d3a4b;
-  padding: 20px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
   box-sizing: border-box;
+  background: var(--fx-bg);
 }
 
 .login-card {
-  width: 360px;
-  background-color: #283342;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  background: var(--fx-panel);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-radius-lg);
+  padding: 28px 24px 8px;
+  box-sizing: border-box;
 }
 
-h1 {
+.login-brand {
   margin-bottom: 20px;
-  font-size: 24px;
-  font-weight: bold;
+  :deep(.fx-mark) { width: 34px; height: 34px; }
+  :deep(.fx-wordmark) { font-size: 22px; }
+}
+.login-sub {
+  margin: 10px 0 0;
+  color: var(--fx-muted);
+  font-size: 13px;
 }
 
-.login-form {
-  margin-bottom: 20px;
-}
+.login-form { margin-bottom: 8px; }
 
 .login-input {
   width: 100%;
-  .captcha{
-    cursor: pointer;
-    width: 150px;
-  }
+  .captcha { cursor: pointer; width: 150px; }
 }
-.captcha-input{
-  :deep(.el-input-group__append) {
-    border-radius: 5px;
-    padding: 0;
-    overflow: hidden;
-  }
+.captcha-input {
+  :deep(.el-input-group__append) { border-radius: var(--fx-radius); padding: 0; overflow: hidden; }
 }
 
 .login-button {
   width: 100%;
   height: 40px;
-  margin-bottom: 20px;
-  margin-left: 0;
+  margin: 4px 0 12px;
 }
+.login-button + .login-button { margin-left: 0; }
 
 .divider {
   display: flex;
   align-items: center;
-  margin: 20px 0;
-  font-size: 14px;
-  color: #888;
-
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background-color: #ddd;
-  }
-
-  &::before {
-    margin-right: 10px;
-  }
-
-  &::after {
-    margin-left: 10px;
-  }
+  margin: 8px 0 16px;
+  font-size: 12px;
+  color: var(--fx-muted);
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--fx-border); }
+  &::before { margin-right: 10px; }
+  &::after { margin-left: 10px; }
 }
 
-.oidc-options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
+.oidc-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .oidc-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   width: 100%;
-  height: 50px;
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  color: black;
-  font-size: 14px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  height: 42px;
+  margin: 0;
+  background: var(--fx-panel);
+  border: 1px solid var(--fx-border);
+  color: var(--fx-text);
 }
-
-.oidc-icon {
-  width: 24px;
-  height: 24px;
-  margin-right: 10px;
-}
-
-.login-logo {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 20px;
-  display: block;
-}
-
-.el-form-item {
-  ::v-deep(.el-form-item__label) {
-    color: #fff;
-  }
-
-  .el-input {
-    ::v-deep(.el-input__wrapper) {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: transparent;
-    }
-
-    ::v-deep(input) {
-      color: #fff;
-    }
-  }
-}
+.oidc-icon { width: 20px; height: 20px; }
 </style>

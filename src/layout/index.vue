@@ -46,25 +46,36 @@
 
 <style lang="scss" scoped>
 .app-header {
-  background-color: #3f454b;
-  color: var(--basicWhite);
+  background: var(--fx-panel);
+  color: var(--fx-text);
+  border-bottom: 1px solid var(--fx-border);
   display: flex;
-  height: 50px;
+  align-items: center;
+  height: 56px;
+  padding: 0 20px;
 }
 
 .header-tags {
-  height: auto;
-  border-bottom: 1px solid #eee;
   display: flex;
-  padding: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--fx-panel);
+  border-bottom: 1px solid var(--fx-border);
 }
 
 .app-left {
-  transition: width 0.5s;
+  transition: width 0.2s ease;
+  overflow: hidden;
 }
 
 .app-container {
   min-height: 100vh;
+  background: var(--fx-bg);
+}
+
+.app-main {
+  padding: 20px 24px;
 }
 </style>
 

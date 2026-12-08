@@ -5,8 +5,9 @@
           :closable="t.closeable"
           @close="close(t)"
           @click="toTag(t)"
-          :type="t.active?'primary':'info'"
-          :effect="t.active?'dark':'plain'">
+          :class="{ active: t.active }"
+          type="info"
+          effect="plain">
     {{ T(t.title) }}
   </el-tag>
 </template>
@@ -72,12 +73,23 @@
 </script>
 
 <style lang="scss" scoped>
-
 .tag {
-  border-radius: 0;
+  --el-tag-bg-color: transparent;
+  --el-tag-border-color: var(--fx-border);
+  --el-tag-text-color: var(--fx-muted);
+  --el-tag-hover-color: var(--fx-text);
+  border-radius: var(--fx-radius);
+  height: 26px;
+  padding: 0 10px;
   cursor: pointer;
+  transition: background-color var(--fx-ease), color var(--fx-ease), border-color var(--fx-ease);
 
+  &:hover { --el-tag-bg-color: var(--fx-row-hover); --el-tag-text-color: var(--fx-text); }
   &.active {
+    --el-tag-bg-color: var(--fx-row-hover);
+    --el-tag-border-color: var(--fx-accent);
+    --el-tag-text-color: var(--fx-text);
+    font-weight: 600;
   }
 }
 </style>

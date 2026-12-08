@@ -1,12 +1,10 @@
 <template>
-  <el-icon class="ex-icon" @click="expandOrFoldSlider">
-    <el-icon-expand v-if="setting.sideIsCollapse"></el-icon-expand>
-    <el-icon-fold v-else></el-icon-fold>
-  </el-icon>
-  <div class="header-logo">
-    <img :src="setting.logo" alt="" class="logo">
-    <div class="title">{{setting.title}}</div>
-  </div>
+  <button class="ex-icon" type="button" @click="expandOrFoldSlider" :aria-label="setting.sideIsCollapse ? 'Expand menu' : 'Collapse menu'">
+    <el-icon>
+      <el-icon-expand v-if="setting.sideIsCollapse"></el-icon-expand>
+      <el-icon-fold v-else></el-icon-fold>
+    </el-icon>
+  </button>
   <Setting></Setting>
 </template>
 
@@ -40,32 +38,21 @@
 
 <style scoped lang="scss">
   .ex-icon {
-    height: 100%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    margin-right: 10px;
-    font-size: 16px;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: -6px;
+    border: none;
+    border-radius: var(--fx-radius);
+    background: transparent;
+    color: var(--fx-muted);
+    font-size: 18px;
     cursor: pointer;
+    transition: background-color var(--fx-ease), color var(--fx-ease);
+    &:hover { background: var(--fx-row-hover); color: var(--fx-text); }
   }
-
-  .header-logo {
-    display: flex;
-    height: 100%;
-    align-items: center;
-
-    .title {
-      display: block;
-      margin-left: 10px;
-    }
-
-    .logo {
-      display: block;
-      width: 30px;
-      height: 30px;
-    }
-  }
-
-
 </style>
 <style lang="scss">
 

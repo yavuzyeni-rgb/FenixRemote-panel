@@ -3,7 +3,7 @@
     <div class="menu-item">
       <el-switch
           v-model="isDark"
-          style="--el-switch-on-color:#18222c"
+          style="--el-switch-on-color:var(--fx-border);--el-switch-off-color:var(--fx-border)"
       >
         <template #active-action>
           <el-icon>
@@ -12,7 +12,7 @@
         </template>
         <template #inactive-action>
           <el-icon>
-            <Sunny color="#000"/>
+            <Sunny/>
           </el-icon>
         </template>
       </el-switch>
@@ -98,7 +98,9 @@
   }
 
   .title {
-    color: #fff;
+    color: var(--fx-text);
+    cursor: pointer;
+    min-height: 34px;
     display: flex;
     align-items: center;
     justify-content: space-around;
