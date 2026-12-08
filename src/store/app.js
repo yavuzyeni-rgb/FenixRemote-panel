@@ -7,9 +7,11 @@ import ru from 'element-plus/es/locale/lang/ru'
 import fr from 'element-plus/es/locale/lang/fr'
 import es from 'element-plus/es/locale/lang/es'
 import zhTw from 'element-plus/es/locale/lang/zh-tw'
+import trLocale from 'element-plus/es/locale/lang/tr'
 import { admin, app, server } from '@/api/config'
 
 const langs = {
+  'tr': { name: 'Türkçe', value: trLocale, sideBarWidth: '240px' },
   'zh-CN': { name: '中文', value: zhCn, sideBarWidth: '210px' },
   'en': { name: 'English', value: en, sideBarWidth: '230px' },
   'fr': { name: 'Français', value: fr, sideBarWidth: '280px' },
@@ -18,8 +20,8 @@ const langs = {
   'es': { name: 'Español', value: es, sideBarWidth: '280px' },
   'zh-TW': { name: '中文繁体', value: zhTw, sideBarWidth: '210px' },
 }
-const wantedLang = localStorage.getItem('lang') || navigator.language || 'en'
-const defaultLang = langs[wantedLang] ? wantedLang : 'en'
+const wantedLang = localStorage.getItem('lang') || 'tr'
+const defaultLang = langs[wantedLang] ? wantedLang : 'tr'
 export const useAppStore = defineStore({
   id: 'App',
   state: () => ({

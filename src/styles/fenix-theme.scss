@@ -132,7 +132,9 @@ body {
     font-weight: 600;
     font-size: 12px;
     text-transform: none;
+    .cell { white-space: nowrap; word-break: keep-all; }
   }
+  td.el-table__cell .cell { word-break: normal; }
   .el-table__cell { padding: 7px 0; }
 }
 .el-button {
@@ -202,7 +204,9 @@ body {
 
 /* Liste sayfalarının sorgu çubuğu: FenixLog .toolbar gibi */
 .list-query {
-  .el-form-item { margin-bottom: 10px; margin-right: 12px; }
+  .el-form-item { margin-bottom: 10px; margin-right: 16px; }
+  .el-form-item__label { white-space: nowrap; width: auto !important; padding-right: 8px; }
+  .el-form-item:has(.el-button) { width: 100%; margin-right: 0; }
 }
 .list-body { margin: 12px 0; }
 

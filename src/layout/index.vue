@@ -4,20 +4,19 @@
       <el-aside :width="leftWidth" class="app-left">
         <g-aside></g-aside>
       </el-aside>
-      <el-container class="app-container ">
+      <el-container class="app-container">
         <el-header class="app-header">
           <g-header></g-header>
         </el-header>
-        <div class="header-tags">
-          <tags></tags>
-        </div>
 
         <el-main class="app-main">
+          <header class="page-head">
+            <h1>{{ pageTitle }}</h1>
+            <p v-if="pageDesc" class="page-desc">{{ pageDesc }}</p>
+          </header>
           <router-view v-slot="{ Component }">
             <transition mode="out-in" name="el-fade-in-linear">
-              <keep-alive :include="cachedTags">
-                <component :is="Component"/>
-              </keep-alive>
+              <component :is="Component"/>
             </transition>
           </router-view>
         </el-main>
@@ -28,20 +27,25 @@
 
 <script setup>
   import { useAppStore } from '@/store/app'
-  import { useTagsStore } from '@/store/tags'
-  import { ref, computed } from 'vue'
-  import Tags from '@/layout/components/tags/index.vue'
+  import { computed } from 'vue'
+  import { useRoute } from 'vue-router'
+  import { T } from '@/utils/i18n'
+  import { findNavItem } from '@/layout/fenix-nav'
   import GAside from '@/layout/components/aside.vue'
   import GHeader from '@/layout/components/header.vue'
 
   const appStore = useAppStore()
-  const tagStore = useTagsStore()
+  const route = useRoute()
   const sideBarWidth = computed(() => appStore.setting.locale.sideBarWidth)
   const leftWidth = computed(() => appStore.setting.sideIsCollapse ? '64px' : 'var(--sideBarWidth)')
 
-  const cachedTags = ref([])
-
-  cachedTags.value = tagStore.cached
+  const navItem = computed(() => findNavItem(route.name))
+  const pageTitle = computed(() => {
+    const own = T(route.meta?.title)
+    if (navItem.value && navItem.value.name === route.name) return navItem.value.label
+    return own || navItem.value?.label || ''
+  })
+  const pageDesc = computed(() => (navItem.value && navItem.value.name === route.name) ? navItem.value.desc : '')
 </script>
 
 <style lang="scss" scoped>
@@ -55,15 +59,6 @@
   padding: 0 20px;
 }
 
-.header-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 20px;
-  background: var(--fx-panel);
-  border-bottom: 1px solid var(--fx-border);
-}
-
 .app-left {
   transition: width 0.2s ease;
   overflow: hidden;
@@ -75,8 +70,22 @@
 }
 
 .app-main {
-  padding: 20px 24px;
+  padding: 24px;
+}
+
+.page-head {
+  margin-bottom: 16px;
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fx-text);
+  }
+  .page-desc {
+    margin: 4px 0 0;
+    max-width: 760px;
+    color: var(--fx-muted);
+    font-size: 13.5px;
+  }
 }
 </style>
-
-
