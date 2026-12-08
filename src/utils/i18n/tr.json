@@ -553,5 +553,8 @@
   },
   "Dashboard": {
     "One": "Genel bakış"
+  },
+  "Guide": {
+    "One": "Nasıl kullanılır?"
   }
 }

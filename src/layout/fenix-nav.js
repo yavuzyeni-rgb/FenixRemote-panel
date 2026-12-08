@@ -7,6 +7,8 @@ export const navSections = [
     items: [
       { name: 'Dashboard', label: 'Genel bakış', icon: 'Odometer',
         desc: 'Cihazların, kullanıcıların ve son uzak bağlantıların özeti.' },
+      { name: 'Guide', label: 'Nasıl kullanılır?', icon: 'QuestionFilled',
+        desc: 'Panelin ne işe yaradığı, günlük kullanım adımları ve her menünün açıklaması.' },
     ],
   },
   {

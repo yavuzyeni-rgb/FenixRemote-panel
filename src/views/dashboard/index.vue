@@ -8,6 +8,9 @@
       </router-link>
     </section>
 
+    <router-link v-if="peerTotal === 0" :to="{ name: 'Guide' }" class="hint-bar">
+      Henüz kayıtlı cihaz yok. Paneli nasıl kullanacağınızı adım adım görmek için <strong>Nasıl kullanılır?</strong> sayfasına göz atın →
+    </router-link>
     <div class="grid">
       <el-card class="block" shadow="never">
         <header class="block-head">
@@ -159,6 +162,12 @@
 }
 .stat-hint { font-size: 12px; color: var(--fx-muted); }
 
+.hint-bar {
+  display: block; margin-bottom: 12px; padding: 12px 16px;
+  border: 1px solid var(--fx-border); border-left: 3px solid var(--fx-accent); border-radius: 8px;
+  background: var(--fx-panel); color: var(--fx-text); font-size: 13.5px; text-decoration: none;
+  &:hover { border-color: var(--fx-accent); }
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
