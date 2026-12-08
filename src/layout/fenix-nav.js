@@ -3,6 +3,13 @@
 
 export const navSections = [
   {
+    title: 'Genel',
+    items: [
+      { name: 'Dashboard', label: 'Genel bakış', icon: 'Odometer',
+        desc: 'Cihazların, kullanıcıların ve son uzak bağlantıların özeti.' },
+    ],
+  },
+  {
     title: 'Cihazlar',
     items: [
       { name: 'Peer', label: 'Tüm cihazlar', icon: 'Monitor',

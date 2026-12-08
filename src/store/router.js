@@ -1,7 +1,10 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { lastRoutes, asyncRoutes, router } from '@/router'
 
+const ALWAYS = ['Dashboard']
+
 function filterRoute (routes, enableNames) {
+  enableNames = [...new Set([...enableNames, ...ALWAYS])]
   return routes.filter(route => {
     if (route.children && route.children.length) {
       return enableNames.includes(route.name) || route.children.some(r => enableNames.includes(r.name))

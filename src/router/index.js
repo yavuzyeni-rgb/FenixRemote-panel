@@ -57,6 +57,12 @@ export const asyncRoutes = [
     children: [
       {
         path: '/',
+        name: 'Dashboard',
+        meta: { title: 'Dashboard', icon: 'Odometer' },
+        component: () => import('@/views/dashboard/index.vue'),
+      },
+      {
+        path: '/profile',
         name: 'MyInfo',
         meta: { title: 'Userinfo', icon: 'User' /*keepAlive: true*/ },
         component: () => import('@/views/my/info.vue'),

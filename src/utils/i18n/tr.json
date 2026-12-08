@@ -550,5 +550,8 @@
   },
   "Token": {
     "One": "Token"
+  },
+  "Dashboard": {
+    "One": "Genel bakış"
   }
 }
