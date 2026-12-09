@@ -86,7 +86,9 @@
   })
 
   const captchaCode = ref('')
-  const redirect = route.query?.redirect
+  // Yalnızca panel içi yollara yönlendir (//site.com veya tam adres kabul edilmez)
+  const rawRedirect = typeof route.query?.redirect === 'string' ? route.query.redirect : ''
+  const redirect = /^\/(?![\/\\])/.test(rawRedirect) ? rawRedirect : ''
   const login = async () => {
     const res = await userStore.login(form).catch(e => e)
     if (!res.code) {

@@ -47,6 +47,7 @@
   import { ElMessageBox } from 'element-plus'
   import { T } from '@/utils/i18n'
   import { marked } from 'marked'
+  import DOMPurify from 'dompurify'
 
   const appStore = useAppStore()
   const userStore = useUserStore()
@@ -86,7 +87,8 @@
 
   }
 
-  const html = computed(_ => marked(appStore.setting.hello||''))
+  // Karşılama metni sunucudan gelir; HTML olarak basılmadan önce temizlenir (XSS'e karşı)
+  const html = computed(_ => DOMPurify.sanitize(marked(appStore.setting.hello || '')))
 
 </script>
 
