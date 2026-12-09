@@ -81,8 +81,13 @@
     <el-dialog v-model="mail.open" :title="`Destek kodunu e-postayla gönder · ${spaced(mail.code)}`" width="720px"
                class="mail-dialog" destroy-on-close>
       <el-alert v-if="mail.configured === false" type="warning" :closable="false" show-icon
-                title="E-posta gönderimi henüz ayarlanmadı"
-                description="Sunucuya SMTP bilgileri girilince bu pencereden gönderebilirsiniz. Şimdilik önizlemeyi görebilirsiniz."/>
+                title="E-posta gönderimi henüz ayarlanmadı">
+        <template #default>
+          <template v-if="isAdmin">SMTP bilgilerini <router-link to="/serverCmd?tab=mail" @click="mail.open = false">Sunucu yönetimi → E-posta (SMTP)</router-link> bölümünden girin.</template>
+          <template v-else>Bir yöneticinin SMTP ayarlarını girmesi gerekiyor.</template>
+          Şimdilik önizlemeyi görebilirsiniz.
+        </template>
+      </el-alert>
       <form class="mail-form" @submit.prevent="sendMail">
         <label>
           <span>Müşterinin e-posta adresi</span>

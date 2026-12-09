@@ -63,7 +63,7 @@ export const navSections = [
     title: 'Sistem',
     items: [
       { name: 'ServerCmd', label: 'Sunucu yönetimi', icon: 'Tools',
-        desc: 'ID ve relay sunucusuna doğrudan komut gönderme (deneysel, ileri düzey).' },
+        desc: 'E-posta (SMTP) ayarları ve ID/relay sunucusu ayarları.' },
     ],
   },
   {

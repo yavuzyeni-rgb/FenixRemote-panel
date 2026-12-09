@@ -29,6 +29,9 @@
 
 
       </el-tab-pane>
+      <el-tab-pane label="E-posta (SMTP)" name="Mail">
+        <el-card shadow="never"><MailSettings/></el-card>
+      </el-tab-pane>
       <el-tab-pane :label="T('Advanced')" name="Advanced">
         <el-card class="list-query" shadow="hover">
           <el-form inline label-width="80px">
@@ -128,8 +131,10 @@
   import RelayServers from '@/views/rustdesk/relay_servers.vue'
   import mustLogin from '@/views/rustdesk/must_login.vue'
   import usage from '@/views/rustdesk/usage.vue'
+  import MailSettings from '@/views/rustdesk/mail_settings.vue'
+  import { useRoute } from 'vue-router'
 
-  const activeName = ref('Simple')
+  const activeName = ref(useRoute().query.tab === 'mail' ? 'Mail' : 'Simple')
 
   const canSendIdServerCmd = ref(false)
   const checkCanSendIdServerCmd = async () => {
