@@ -24,6 +24,7 @@
           <p>Müşteriye şunu söyleyin:</p>
           <blockquote>“<strong>{{ portalHost }}</strong> adresine girin ve <strong>{{ spaced(fresh.code) }}</strong> kodunu yazın.”</blockquote>
           <div class="fresh-actions">
+            <el-button size="small" type="primary" plain @click="openMail(fresh)">E-posta ile gönder</el-button>
             <el-button size="small" @click="copy(portalUrl)">Portal adresini kopyala</el-button>
             <el-button size="small" @click="copy(directUrl(fresh.code))">Doğrudan indirme linkini kopyala</el-button>
           </div>
@@ -46,7 +47,10 @@
           <template #default="{ row }"><span class="mono">{{ spaced(row.code) }}</span></template>
         </el-table-column>
         <el-table-column prop="note" label="Müşteri / not" min-width="160" show-overflow-tooltip>
-          <template #default="{ row }">{{ row.note || '—' }}</template>
+          <template #default="{ row }">
+            {{ row.note || '—' }}
+            <span v-if="row.emailed_to" class="sub">E-posta: {{ row.emailed_to }} · {{ timeAgo(row.emailed_at * 1000) }}</span>
+          </template>
         </el-table-column>
         <el-table-column label="Cihaz" min-width="200">
           <template #default="{ row }">
@@ -61,10 +65,11 @@
         <el-table-column label="Oluşturulma" min-width="120">
           <template #default="{ row }">{{ timeAgo(row.created_at * 1000) }}</template>
         </el-table-column>
-        <el-table-column label="İşlemler" class-name="table-actions" fixed="right" min-width="190">
+        <el-table-column label="İşlemler" class-name="table-actions" fixed="right" min-width="230">
           <template #default="{ row }">
             <el-button v-if="row.peer_id && row.status !== 'closed'" link size="small" type="primary"
                        @click="connect(row)">Bağlan</el-button>
+            <el-button v-if="row.status === 'waiting'" link size="small" @click="openMail(row)">E-posta</el-button>
             <el-button v-if="row.peer_id" link size="small" @click="copy(row.peer_id)">ID kopyala</el-button>
             <el-button v-if="row.status !== 'closed'" link size="small" type="danger" @click="close(row)">Kapat</el-button>
           </template>
@@ -72,6 +77,29 @@
       </el-table>
       <p class="hint">“Bağlan” bilgisayarınızdaki FenixRemote uygulamasını açar. Müşteri ekranında çıkan onayı kabul edince bağlantı kurulur.</p>
     </el-card>
+
+    <el-dialog v-model="mail.open" :title="`Destek kodunu e-postayla gönder · ${spaced(mail.code)}`" width="720px"
+               class="mail-dialog" destroy-on-close>
+      <el-alert v-if="mail.configured === false" type="warning" :closable="false" show-icon
+                title="E-posta gönderimi henüz ayarlanmadı"
+                description="Sunucuya SMTP bilgileri girilince bu pencereden gönderebilirsiniz. Şimdilik önizlemeyi görebilirsiniz."/>
+      <form class="mail-form" @submit.prevent="sendMail">
+        <label>
+          <span>Müşterinin e-posta adresi</span>
+          <el-input v-model="mail.to" type="email" placeholder="ornek@firma.com" autocomplete="email" ref="mailTo"/>
+        </label>
+        <label>
+          <span>Hitap (isteğe bağlı)</span>
+          <el-input v-model="mail.name" maxlength="80" placeholder="Ahmet Bey" @change="loadPreview"/>
+        </label>
+      </form>
+      <p class="mail-meta" v-if="mail.subject"><strong>Konu:</strong> {{ mail.subject }}<template v-if="mail.from"> · <strong>Gönderen:</strong> {{ mail.from }}</template></p>
+      <iframe class="mail-preview" :srcdoc="mail.html" title="E-posta önizlemesi" sandbox=""></iframe>
+      <template #footer>
+        <el-button @click="mail.open = false">Vazgeç</el-button>
+        <el-button type="primary" :loading="mail.sending" :disabled="mail.configured === false" @click="sendMail">Gönder</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -89,6 +117,8 @@
   const fresh = ref(null)
   const isAdmin = ref(false)
   let timer = null
+  const mailTo = ref(null)
+  const mail = ref({ open: false, code: '', to: '', name: '', subject: '', html: '', from: '', configured: null, sending: false })
 
   const portalHost = computed(() => `${location.host}/destek`)
   const portalUrl = computed(() => `${location.origin}/destek/`)
@@ -151,6 +181,40 @@
     }
   }
 
+  async function openMail (row) {
+    mail.value = { open: true, code: row.code, to: row.emailed_to || '', name: '', subject: '', html: '', from: '',
+                   configured: mail.value.configured, sending: false }
+    setTimeout(() => mailTo.value?.focus(), 50)
+    api('/api/mail/status').then(s => { mail.value.configured = s.configured }).catch(() => {})
+    loadPreview()
+  }
+
+  async function loadPreview () {
+    try {
+      const q = new URLSearchParams({ name: mail.value.name || '' })
+      const j = await api(`/api/sessions/${mail.value.code}/mail-preview?${q}`)
+      Object.assign(mail.value, { subject: j.subject, html: j.html, from: j.from })
+    } catch (e) {
+      ElMessage.error(e.message)
+    }
+  }
+
+  async function sendMail () {
+    const to = mail.value.to.trim()
+    if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(to)) return ElMessage.error('Geçerli bir e-posta adresi girin.')
+    mail.value.sending = true
+    try {
+      await api(`/api/sessions/${mail.value.code}/email`, { method: 'POST', body: JSON.stringify({ to, name: mail.value.name }) })
+      ElMessage.success(`E-posta gönderildi: ${to}`)
+      mail.value.open = false
+      await load()
+    } catch (e) {
+      ElMessage.error(e.message)
+    } finally {
+      mail.value.sending = false
+    }
+  }
+
   function connect (row) {
     window.location.href = `fenixremote://connection/new/${encodeURIComponent(row.peer_id)}`
   }
@@ -200,5 +264,10 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--fx-text); small 
   &.wait { color: var(--fx-warn); }
   &.off { color: var(--fx-muted); }
 }
+.mail-form { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin: 12px 0 8px;
+  label { display: flex; flex-direction: column; gap: 4px; span { font-size: 12.5px; color: var(--fx-muted); } } }
+.mail-meta { margin: 4px 0 8px; font-size: 13px; color: var(--fx-muted); strong { color: var(--fx-text); font-weight: 600; } }
+.mail-preview { width: 100%; height: 440px; border: 1px solid var(--fx-border); border-radius: 8px; background: #f6f7f9; }
+@media (max-width: 640px) { .mail-form { grid-template-columns: 1fr; } }
 .hint { margin: 10px 0 0; font-size: 12.5px; color: var(--fx-muted); }
 </style>
