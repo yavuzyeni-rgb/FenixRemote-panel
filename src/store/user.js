@@ -3,7 +3,7 @@ import { current, login } from '@/api/user'
 import { setToken, removeToken, setCode, removeCode } from '@/utils/auth'
 import { useRouteStore } from '@/store/router'
 import { useAppStore } from '@/store/app'
-import { oidcAuth, oidcQuery } from '@/api/login'
+import { oidcAuth, oidcQuery, logout as logoutApi } from '@/api/login'
 
 export const useUserStore = defineStore({
   id: 'user',
@@ -18,7 +18,9 @@ export const useUserStore = defineStore({
   }),
 
   actions: {
-    logout () {
+    async logout () {
+      // Önce sunucuda token'ı iptal et; ağ hatasında da yerel çıkış yapılır
+      await logoutApi().catch(() => {})
       removeToken()
       removeCode()
       this.$patch({

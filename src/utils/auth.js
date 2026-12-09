@@ -12,6 +12,8 @@ export function setToken (token) {
 }
 
 export function removeToken () {
+  // setToken iki anahtar yazar; çıkışta ikisi de silinmeli (yoksa token tarayıcıda kalır)
+  localStorage.removeItem(`wc-option:local:access_token`)
   return localStorage.removeItem(TokenKey)
 }
 
