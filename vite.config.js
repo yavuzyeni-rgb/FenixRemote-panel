@@ -33,6 +33,10 @@ const conf = {
         target: process.env.VITE_FX_PATH || 'https://fenixremote.fenixel.com',
         changeOrigin: true,
       },
+      '/indir': {
+        target: process.env.VITE_FX_PATH || 'https://fenixremote.fenixel.com',
+        changeOrigin: true,
+      },
     },
   },
   build: {

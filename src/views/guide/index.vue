@@ -68,6 +68,8 @@
       text: 'Destek oturumları sayfasında "Kod oluştur" deyin. Müşteri portal adresine girip kodu yazar, inen dosyayı açar; listede "Müşteri hazır" görününce "Bağlan"a basın, müşteri ekranda kabul eder.' },
     { title: 'Teknisyen hesabı açın', to: { name: 'UserList' }, link: 'Kullanıcılar',
       text: 'Her teknisyene bir kullanıcı adı ve şifre verin. Bu hesapla hem panele hem FenixRemote uygulamasına giriş yapılır.' },
+    { title: 'Teknisyen bilgisayarına uygulamayı kurun', to: { name: 'Downloads' }, link: 'İndirmeler',
+      text: 'İndirmeler sayfasından Windows veya Mac kurulumunu indirin. Uygulamada Ayarlar → Hesap → Giriş yap ile panel kullanıcınızla girin; destek verdiğiniz müşteriler adres defterinize "Destek" etiketiyle düşer.' },
     { title: 'Müşteri bilgisayarına FenixRemote kurun',
       text: 'Kurulumdan sonra bilgisayar sunucumuza kendiliğinden bağlanır ve bir ID numarasıyla cihaz listesine düşer.' },
     { title: 'Cihazı adres defterine ekleyin', to: { name: 'Peer' }, link: 'Tüm cihazlar',

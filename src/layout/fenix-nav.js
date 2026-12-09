@@ -9,6 +9,8 @@ export const navSections = [
         desc: 'Cihazların, kullanıcıların ve son uzak bağlantıların özeti.' },
       { name: 'SupportSessions', label: 'Destek oturumları', icon: 'Headset',
         desc: 'Müşteriye destek kodu verin; müşteri kodu girip programı açınca burada belirir ve tek tıkla bağlanırsınız.' },
+      { name: 'Downloads', label: 'İndirmeler', icon: 'Download',
+        desc: 'Teknisyen bilgisayarları için FenixRemote kurulum dosyaları (Windows ve macOS).' },
       { name: 'Guide', label: 'Nasıl kullanılır?', icon: 'QuestionFilled',
         desc: 'Panelin ne işe yaradığı, günlük kullanım adımları ve her menünün açıklaması.' },
     ],

@@ -1,7 +1,7 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { lastRoutes, asyncRoutes, router } from '@/router'
 
-const ALWAYS = ['Dashboard', 'SupportSessions', 'Guide']
+const ALWAYS = ['Dashboard', 'SupportSessions', 'Downloads', 'Guide']
 
 function filterRoute (routes, enableNames) {
   enableNames = [...new Set([...enableNames, ...ALWAYS])]
