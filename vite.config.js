@@ -28,6 +28,11 @@ const conf = {
         // rewrite: path => path.replace(/^\/api/, '/api'), //为了模拟
         changeOrigin: true,
       },
+      // FenixRemote destek servisi (geliştirmede canlı sunucuya gider)
+      '/fx': {
+        target: process.env.VITE_FX_PATH || 'https://fenixremote.fenixel.com',
+        changeOrigin: true,
+      },
     },
   },
   build: {

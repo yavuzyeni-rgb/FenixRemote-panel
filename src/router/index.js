@@ -62,6 +62,12 @@ export const asyncRoutes = [
         component: () => import('@/views/dashboard/index.vue'),
       },
       {
+        path: '/support',
+        name: 'SupportSessions',
+        meta: { title: 'SupportSessions', icon: 'Headset' },
+        component: () => import('@/views/support/index.vue'),
+      },
+      {
         path: '/guide',
         name: 'Guide',
         meta: { title: 'Guide', icon: 'QuestionFilled' },

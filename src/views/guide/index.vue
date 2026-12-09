@@ -64,6 +64,8 @@
   const isAdmin = computed(() => names.value.has('Peer'))
 
   const adminSteps = [
+    { title: 'Anlık destek: müşteriye kod verin', to: { name: 'SupportSessions' }, link: 'Destek oturumları',
+      text: 'Destek oturumları sayfasında "Kod oluştur" deyin. Müşteri portal adresine girip kodu yazar, inen dosyayı açar; listede "Müşteri hazır" görününce "Bağlan"a basın, müşteri ekranda kabul eder.' },
     { title: 'Teknisyen hesabı açın', to: { name: 'UserList' }, link: 'Kullanıcılar',
       text: 'Her teknisyene bir kullanıcı adı ve şifre verin. Bu hesapla hem panele hem FenixRemote uygulamasına giriş yapılır.' },
     { title: 'Müşteri bilgisayarına FenixRemote kurun',
